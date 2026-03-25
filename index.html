@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Tarımsal Hava - Isparta Gelendost Yaka</title>
+<style>
+:root{--bg:#0f172a;--sf:#1e293b;--sf2:#263449;--br:#334155;--tx:#f1f5f9;--mu:#94a3b8;--ac:#38bdf8;--gr:#4ade80;--ye:#facc15;--or:#fb923c;--re:#f87171;--fr:#93c5fd;--da:#ef4444;--ra:12px;--pu:#a78bfa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+.hdr{background:linear-gradient(135deg,#0f172a,#1e3a5f);padding:16px 18px 12px;border-bottom:1px solid var(--br)}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.loc h1{font-size:1.25rem;font-weight:700;color:var(--ac)}.loc p{font-size:.72rem;color:var(--mu);margin-top:2px}
+.lu{font-size:.68rem;color:var(--mu)}.btn-r{background:var(--ac);color:#0f172a;border:none;border-radius:8px;padding:7px 14px;font-weight:600;font-size:.8rem;cursor:pointer;transition:opacity .2s}.btn-r:hover{opacity:.85}.btn-r:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1200px;margin:0 auto;padding:14px 12px}
+.spin-box{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;gap:12px;color:var(--mu)}
+.spin{width:36px;height:36px;border:3px solid var(--br);border-top-color:var(--ac);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{background:#450a0a;border:1px solid var(--da);border-radius:var(--ra);padding:18px;text-align:center;color:#fca5a5}
+.cc{background:var(--sf);border-radius:var(--ra);padding:18px;margin-bottom:14px;border:1px solid var(--br);display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.cm{display:flex;align-items:flex-start;gap:14px}.ci{font-size:3.2rem;line-height:1}.ct{font-size:2.8rem;font-weight:800;line-height:1}.cd{font-size:.9rem;color:var(--mu);margin-top:3px}.cf{font-size:.78rem;color:var(--mu);margin-top:2px}
+.cs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.si{background:var(--sf2);border-radius:8px;padding:8px 11px}.sl{font-size:.64rem;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}.sv{font-size:.9rem;font-weight:700}
+.fa{border-radius:var(--ra);padding:11px 14px;margin-bottom:10px;display:flex;align-items:center;gap:9px;font-weight:600;font-size:.85rem}
+.fa.danger{background:#450a0a;border:1px solid var(--da);color:#fca5a5}.fa.warning{background:#431407;border:1px solid var(--or);color:#fed7aa}.fa.caution{background:#1c1917;border:1px solid var(--ye);color:var(--ye)}.fa.safe{background:#052e16;border:1px solid var(--gr);color:#bbf7d0}
+.tab-wrap{overflow-x:auto;margin-bottom:12px}
+.tabs{display:flex;gap:3px;background:var(--sf);padding:4px;border-radius:10px;border:1px solid var(--br);min-width:max-content}
+.tab{padding:7px 11px;background:transparent;border:none;border-radius:7px;color:var(--mu);font-size:.75rem;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}.tab.active{background:var(--ac);color:#0f172a}.tab:hover:not(.active){background:var(--sf2);color:var(--tx)}
+.tp{display:none}.tp.active{display:block}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px}
+.dc{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:11px 8px;text-align:center;transition:border-color .15s}
+.dc:hover{border-color:var(--ac)}.dc.hf{border-color:var(--fr);background:#0c1929}
+.dn{font-size:.7rem;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.dd{font-size:.64rem;color:var(--mu);margin-bottom:5px}.di{font-size:1.6rem;margin:4px 0}
+.dt{display:flex;justify-content:center;gap:6px;margin-top:4px}.dmax{font-size:.9rem;font-weight:800;color:var(--or)}.dmin{font-size:.9rem;font-weight:800;color:var(--fr)}.dfr{font-size:.62rem;color:var(--fr);margin-top:2px}
+.htbl{width:100%;border-collapse:collapse;font-size:.8rem}.htbl th{background:var(--sf2);padding:8px 6px;text-align:center;font-size:.68rem;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--br);white-space:nowrap}
+.htbl td{padding:7px 6px;text-align:center;border-bottom:1px solid #1e293b;cursor:pointer;transition:background .1s}.htbl tr:hover td{background:var(--sf2)}.htbl tr.active-row td{background:#1e3a5f}
+.frost-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:9px;margin-top:12px}
+.frost-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:13px 11px}
+.frost-card.f0{border-color:var(--da);background:#1a0505}.frost-card.f1{border-color:var(--or);background:#1a0d05}.frost-card.f2{border-color:var(--ye);background:#1a1605}.frost-card.f3{border-color:var(--gr);background:#051a0d}
+.mm-grid{overflow-x:auto}.mm-tbl{width:100%;border-collapse:collapse;font-size:.82rem}.mm-tbl th{background:var(--sf2);padding:9px 8px;font-size:.7rem;color:var(--mu);border-bottom:1px solid var(--br);white-space:nowrap}
+.mm-tbl td{padding:8px;text-align:center;border-bottom:1px solid #1e293b}.mm-tbl .mdl{font-size:.68rem;color:var(--mu)}.mm-tbl .hi{color:var(--or)}.mm-tbl .lo{color:var(--fr)}.mm-tbl .pr{color:var(--ac)}
+.ph-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ph-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:16px}
+.ph-stage{font-size:1.6rem;margin:8px 0}.ph-name{font-size:1rem;font-weight:700;color:var(--ac)}.ph-desc{font-size:.78rem;color:var(--mu);margin-top:4px}
+.ph-bar{height:8px;background:var(--sf2);border-radius:4px;margin:10px 0 4px;overflow:hidden}.ph-fill{height:100%;border-radius:4px}
+.ch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.ch-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:14px;text-align:center}
+.ch-val{font-size:2rem;font-weight:800;color:var(--ac);margin:6px 0}.ch-lbl{font-size:.72rem;color:var(--mu);text-transform:uppercase}
+.soil-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:11px}
+.soil-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:14px}
+.soil-depth{font-size:.68rem;color:var(--mu);margin-bottom:6px;text-transform:uppercase}
+.soil-val{font-size:1.5rem;font-weight:800;margin-bottom:4px}.soil-bar{height:6px;background:var(--sf2);border-radius:3px;overflow:hidden;margin-top:6px}.soil-fill{height:100%;border-radius:3px}
+.irr-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:16px;margin-top:14px}
+.irr-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--br)}.irr-row:last-child{border:none}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
+.aq-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:14px;text-align:center}
+.aq-val{font-size:2rem;font-weight:800;margin:6px 0}.aq-lbl{font-size:.68rem;color:var(--mu);text-transform:uppercase}
+.flood-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:16px;margin-bottom:12px}
+.pest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:11px}
+.pest-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:14px}
+.moon-wrap{display:flex;flex-direction:column;gap:14px}
+.moon-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.moon-main{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.moon-emoji{font-size:3.2rem;margin:6px 0}.moon-name{font-size:.95rem;font-weight:700;color:var(--ac)}.moon-pct{font-size:.75rem;color:var(--mu);margin-top:3px}
+.moon-bio{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.moon-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.moon-day{background:var(--sf);border:1px solid var(--br);border-radius:9px;padding:8px 4px;text-align:center}
+.sun-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:0}.sun-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:12px;text-align:center}
+@media(max-width:480px){.moon-grid{grid-template-columns:repeat(4,1fr)}.moon-top{grid-template-columns:1fr}}
+.agro-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.agro-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:16px}
+.agro-card h3{font-size:.88rem;font-weight:700;margin-bottom:10px;color:var(--ac)}.agro-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--br);font-size:.82rem}.agro-row:last-child{border:none}
+.ak{color:var(--mu);font-size:.76rem}.av{font-weight:600;text-align:right}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.68rem;font-weight:700}
+.badge.gr{background:#052e16;color:#4ade80;border:1px solid #4ade80}.badge.ye{background:#422006;color:#facc15;border:1px solid #facc15}.badge.or{background:#431407;color:#fb923c;border:1px solid #fb923c}.badge.re{background:#450a0a;color:#f87171;border:1px solid #f87171}.badge.bl{background:#0c1a3a;color:#93c5fd;border:1px solid #93c5fd}
+.sect-title{font-size:.78rem;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 9px}
+.progress{height:6px;background:var(--sf2);border-radius:3px;overflow:hidden;margin-top:4px}.progress-fill{height:100%;border-radius:3px}
+.hail-banner{border-radius:var(--ra);padding:11px 14px;margin-bottom:10px;font-size:.83rem;font-weight:600}
+.hail-banner.low{background:#052e16;border:1px solid var(--gr);color:#bbf7d0}.hail-banner.med{background:#422006;border:1px solid var(--ye);color:var(--ye)}.hail-banner.hi{background:#450a0a;border:1px solid var(--da);color:#fca5a5}
+.gdd-bar-wrap{margin-top:10px}.gdd-bar{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:.75rem}.gdd-bar-track{flex:1;height:9px;background:var(--sf2);border-radius:5px;overflow:hidden}.gdd-bar-fill{height:100%;border-radius:5px}
+.tip-box{background:var(--sf);border-left:3px solid var(--ac);border-radius:0 8px 8px 0;padding:11px 13px;margin:11px 0;font-size:.78rem;color:var(--mu)}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;align-items:center;justify-content:center;padding:12px}
+.modal-bg.open{display:flex}.modal{background:var(--sf);border:1px solid var(--br);border-radius:14px;width:100%;max-width:420px;max-height:82vh;overflow-y:auto;padding:14px}
+.modal-hero{background:linear-gradient(135deg,#1e3a5f,#1e293b);border-radius:10px;padding:16px;margin-bottom:14px;text-align:center}
+.modal-temp{font-size:3rem;font-weight:800}.modal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.nav-btn{background:var(--sf2);border:1px solid var(--br);border-radius:8px;color:var(--tx);padding:6px 14px;cursor:pointer;font-size:.85rem;transition:background .15s}.nav-btn:hover{background:var(--br)}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.data-cell{background:var(--sf2);border-radius:8px;padding:10px 12px}
+.dc-lbl{font-size:.64rem;color:var(--mu);text-transform:uppercase;margin-bottom:3px}.dc-val{font-size:.92rem;font-weight:700}
+@media(max-width:640px){.cc{grid-template-columns:1fr}.cs{grid-template-columns:repeat(2,1fr)}.ph-wrap{grid-template-columns:1fr}.ch-grid{grid-template-columns:repeat(2,1fr)}.moon-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header class="hdr">
+<div class="hdr-top">
+<div class="loc">
+<h1>🌤 Isparta Gelendost Yaka</h1>
+<p>37.985°K 30.775°D • 900m Rakım • Tarımsal Meteoroloji İstasyonu</p>
+</div>
+<div style="display:flex;align-items:center;gap:10px">
+<span id="lu" class="lu"></span>
+<button id="br" class="btn-r" onclick="load()">🔄 Yenile</button>
+</div>
+</div>
+</header>
+<div class="wrap"><div id="app"></div></div>
+
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+<div class="modal" id="modal-inner"></div>
+</div>
+
+<div class="modal-bg" id="day-modal-bg" onclick="if(event.target===this)closeDayModal()" style="z-index:101">
+<div class="modal" id="day-modal-inner" style="max-width:560px;max-height:90vh"></div>
+</div>
+
+<script>
+const LAT=37.985,LON=30.775,ELEV=900,TZ='Europe/Istanbul';
+let _data=null,_hi=0;
+
+const DIR_FULL=['Kuzey','Kuzey-Kuzeydoğu','Kuzeydoğu','Doğu-Kuzeydoğu','Doğu','Doğu-Güneydoğu','Güneydoğu','Güney-Güneydoğu','Güney','Güney-Güneybatı','Güneybatı','Batı-Güneybatı','Batı','Batı-Kuzeybatı','Kuzeybatı','Kuzey-Kuzeybatı'];
+const DIR_SHORT=['K','KKD','KD','DKD','D','DGD','GD','GGD','G','GGB','GB','BGB','B','KBB','KB','KKB'];
+// DÜZELTME 1: wdFull ve wdShort null kontrolü eklendi
+function wdFull(d){return(d==null||d===undefined)?'—':DIR_FULL[Math.round(d/22.5)%16]}
+function wdShort(d){return(d==null||d===undefined)?'—':DIR_SHORT[Math.round(d/22.5)%16]}
+// DÜZELTME 2: wdArrow HTML yerine data-attribute style döndürüyor — template literal içi güvenli
+function wdArrow(d){if(d==null||d===undefined)return'';return '<span style="display:inline-block;transform:rotate('+d+'deg)">↑</span> ';}
+
+const WI={0:'☀️',1:'🌤',2:'⛅',3:'☁️',45:'🌫',48:'🌫',51:'🌦',53:'🌦',55:'🌧',61:'🌧',63:'🌧',65:'🌧',71:'🌨',73:'🌨',75:'❄️',77:'🌨',80:'🌦',81:'🌧',82:'⛈',85:'🌨',86:'❄️',95:'⛈',96:'⛈',99:'⛈'};
+const WT={0:'Açık',1:'Az Bulutlu',2:'Parçalı Bulutlu',3:'Kapalı',45:'Sisli',48:'Dondurucu Sis',51:'Hafif Çiseleyen',53:'Çiseleyen',55:'Yoğun Çiseleyen',61:'Hafif Yağmur',63:'Yağmur',65:'Şiddetli Yağmur',71:'Hafif Kar',73:'Kar',75:'Yoğun Kar',80:'Sağanak',81:'Kuvvetli Sağanak',82:'Şiddetli Sağanak',95:'Gök Gürültülü',96:'Dolu+Gök Gürültü',99:'Şiddetli Dolu'};
+// DÜZELTME 3: wi() hava kodu null/undefined için varsayılan '🌡' döndürüyor
+function wi(c){return WI[c]!=null?WI[c]:'🌡';}
+function wt(c){return WT[c]||'Bilinmiyor';}
+
+function tc(t){if(t==null)return'';if(t<=-4)return'color:#ef4444';if(t<=0)return'color:#f87171';if(t<=2)return'color:#fb923c';if(t<=5)return'color:#facc15';if(t>=32)return'color:#ef4444';if(t>=27)return'color:#fb923c';return''}
+// DÜZELTME 4: dpCalc null kontrolü eklendi
+function dpCalc(T,RH){if(T==null||RH==null)return null;return+(T-(100-RH)/5).toFixed(1)}
+function fT(t){return(t==null||t===undefined)?'—':t.toFixed(1)+'°C'}
+// DÜZELTME 5: fmtT — Open-Meteo sunrise/sunset 'YYYY-MM-DDTHH:MM' formatında geliyor
+// replace('T',' ') yapılıyor sonra substring(11,16) — bu 'YYYY-MM-DD HH:MM' için doğru (11. index = HH:MM başlangıcı)
+function fmtT(iso){
+  if(!iso)return'—';
+  // ISO string doğrudan: 'YYYY-MM-DDTHH:MM' → T'yi bul, sonrasını al
+  const tIdx=iso.indexOf('T');
+  if(tIdx>=0)return iso.substring(tIdx+1,tIdx+6);
+  // Boşlukla ayrılmış format
+  const parts=iso.split(' ');
+  if(parts.length>=2)return parts[1].substring(0,5);
+  return iso.substring(11,16)||'—';
+}
+function dn(ds,short){const d=new Date(ds+'T12:00:00');const a=short?['Paz','Pzt','Sal','Çar','Per','Cum','Cmt']:['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];return a[d.getDay()]}
+function dd(ds){const d=new Date(ds+'T12:00:00');return d.getDate()+'.'+(d.getMonth()+1)}
+function todayStr(){return new Date().toISOString().split('T')[0]}
+
+// Moon
+function moonInfo(date){
+  const syn=29.53058867;
+  const ref=new Date('2000-01-06T18:14:00Z');
+  const ph=((((date-ref)/(1000*60*60*24))%syn)+syn)%syn;
+  let nm,em,ilum;
+  if(ph<1.85){nm='Yeni Ay';em='🌑';ilum=2}
+  else if(ph<7.38){nm='Hilal (Büyüyen)';em='🌒';ilum=Math.round(ph/7.38*48)+2}
+  else if(ph<9.22){nm='İlk Çeyrek';em='🌓';ilum=50}
+  else if(ph<14.77){nm='Şişkin Ay';em='🌔';ilum=Math.round(50+(ph-9.22)/5.55*48)}
+  else if(ph<16.61){nm='Dolunay';em='🌕';ilum=100}
+  else if(ph<22.15){nm='Azalan Ay';em='🌖';ilum=Math.round(100-(ph-16.61)/5.54*48)}
+  else if(ph<23.99){nm='Son Çeyrek';em='🌗';ilum=50}
+  else{nm='Eski Hilal';em='🌘';ilum=Math.round((syn-ph)/5.54*48)}
+  return{phase:ph,name:nm,emoji:em,ilum:Math.max(0,Math.min(100,ilum))};
+}
+
+function bioDay(phase){
+  const rem=((phase%7.4)+7.4)%7.4;
+  if(rem<1.85)return{type:'Meyve',emoji:'🍎',color:'#fb923c',tip:'Meyve hasatı, aşılama, kurutma, depolama için ideal'};
+  if(rem<3.7)return{type:'Çiçek',emoji:'🌸',color:'#f472b6',tip:'Çiçek bakımı, arılama, tozlaşma destekleme'};
+  if(rem<5.55)return{type:'Yaprak',emoji:'🌿',color:'#4ade80',tip:'Sulama, sıvı gübre, yaprak beslemesi uygulamaları'};
+  return{type:'Kök',emoji:'🌱',color:'#a78bfa',tip:'Toprak işleme, budama kökleri, fide dikimi'};
+}
+
+function utahChill(temps){
+  let c=0;
+  for(const t of temps){
+    if(t==null)continue;
+    if(t<1.4)continue;
+    else if(t<=2.4)c+=0.5;
+    else if(t<=9.1)c+=1.0;
+    else if(t<=12.4)c+=0.5;
+    else if(t<=15.9)c+=0;
+    else if(t<=18)c-=0.5;
+    else c-=1.0;
+  }
+  return Math.max(0,Math.round(c));
+}
+
+function phenoStage(gdd,crop){
+  const stagesElma=[
+    [0,30,'🌰','Kış Dinlenmesi','Dormant dönem, göz kabarması henüz yok'],
+    [30,80,'🌱','Yeşil Uç','İlk yeşil doku görünür'],
+    [80,130,'🌿','Sıkı Demet','Yaprak uçları belirgin'],
+    [130,180,'🩷','Pembe Çiçek','Tomurcuklar pembeye döner — don kritik!'],
+    [180,230,'🌺','Tam Çiçeklenme','%80 çiçek açık — en hassas don dönemi'],
+    [230,280,'🌬️','Taç Yaprak Dökümü','Çiçekler dökülüyor'],
+    [280,500,'🍏','Meyve Tutumu','Küçük meyveler oluşuyor'],
+    [500,1200,'🍎','Meyve Gelişimi','Meyveler büyüyor'],
+    [1200,1400,'🧺','Hasat Olgunluğu','Hasat yakın']
+  ];
+  const stagesPeach=[
+    [0,20,'🌰','Kış Dinlenmesi','Dormant dönem'],
+    [20,60,'🌱','Göz Kabarması','Tomurcuklar şişiyor'],
+    [60,100,'🩷','Pembe Çiçek','Don hassasiyeti çok yüksek!'],
+    [100,140,'🌺','Tam Çiçeklenme','%80 çiçek açık'],
+    [140,200,'🌬️','Taç Dökümü','Çiçekler dökülüyor'],
+    [200,400,'🍑','Meyve Tutumu','Küçük meyveler oluşuyor'],
+    [400,900,'🍑','Meyve Gelişimi','Meyveler büyüyor'],
+    [900,1000,'🧺','Hasat Olgunluğu','Hasat yakın']
+  ];
+  // DÜZELTME 6: crop parametresi 'elma' veya 'seftali' olarak normalleştirildi
+  const stages=(crop==='elma')?stagesElma:stagesPeach;
+  for(const [lo,hi,e,n,d] of stages){
+    if(gdd<=hi){
+      return{emoji:e,name:n,desc:d,pct:Math.max(0,Math.min(100,Math.round((gdd-lo)/(hi-lo)*100))),lo,hi};
+    }
+  }
+  const last=stages[stages.length-1];
+  return{emoji:last[2],name:last[3],desc:last[4],pct:100,lo:last[0],hi:last[1]};
+}
+
+function fireblight(temps,rain){
+  let eip=0;
+  for(let i=0;i<Math.min(temps.length,rain.length);i++){
+    const t=temps[i],r=rain[i]||0;
+    if(t!=null&&t>=18&&t<=30&&r>0) eip+=(t-17)*0.4*r;
+  }
+  const r=eip<10?'Düşük':eip<50?'Orta':eip<150?'Yüksek':'Çok Yüksek';
+  const b=eip<10?'gr':eip<50?'ye':eip<150?'or':'re';
+  return{eip:Math.round(eip),risk:r,badge:b};
+}
+
+function irrigAssess(et0,rain,sm){
+  const net=(et0||0)-rain;
+  if(sm!=null&&sm<0.08)return{level:'Acil Sulama',badge:'re',tip:'Toprak nem kritik düşük — hemen sulayın'};
+  if(net>5)return{level:'Sulama Gerekli',badge:'or',tip:'ET0 yüksek ('+( et0?.toFixed(1))+' mm), yağış yetersiz'};
+  if(net>2)return{level:'Dikkatli İzle',badge:'ye',tip:'Net su açığı var, sulama planla'};
+  if(net<-3)return{level:'Sulama Gerekmez',badge:'gr',tip:'Yağış ihtiyacı fazlasıyla karşılıyor'};
+  return{level:'Yeterli',badge:'gr',tip:'Su dengesi iyi durumda'};
+}
+
+async function fetchAll(){
+  const now=new Date();
+  const h90=new Date(now);h90.setDate(h90.getDate()-90);
+  const hEnd=new Date(now);hEnd.setDate(hEnd.getDate()-1);
+  const fmt=d=>d.toISOString().split('T')[0];
+
+  const base='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+'&elevation='+ELEV+'&timezone='+encodeURIComponent(TZ);
+  const [main,aq,flood,iconM,gfsM,ecmwfM,hist]=await Promise.allSettled([
+    fetch(base+'&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,precipitation,precipitation_probability,wind_speed_10m,wind_direction_10m,wind_gusts_10m,soil_temperature_0cm,soil_temperature_6cm,soil_temperature_18cm,soil_moisture_0_to_1cm,soil_moisture_1_to_3cm,uv_index,visibility,surface_pressure,et0_fao_evapotranspiration,cape,snowfall,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant,et0_fao_evapotranspiration,sunrise,sunset,uv_index_max,precipitation_probability_max&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code,precipitation,surface_pressure,cape,dew_point_2m,apparent_temperature&forecast_days=7').then(r=>r.json()),
+    fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+LAT+'&longitude='+LON+'&hourly=pm10,pm2_5,european_aqi,dust,uv_index&timezone='+encodeURIComponent(TZ)+'&forecast_days=3').then(r=>r.json()),
+    fetch('https://flood-api.open-meteo.com/v1/flood?latitude='+LAT+'&longitude='+LON+'&daily=river_discharge&forecast_days=7').then(r=>r.json()),
+    fetch(base+'&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&forecast_days=7&models=icon_seamless').then(r=>r.json()),
+    fetch(base+'&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&forecast_days=7&models=gfs_seamless').then(r=>r.json()),
+    fetch(base+'&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&forecast_days=7&models=ecmwf_ifs025').then(r=>r.json()),
+    fetch('https://archive-api.open-meteo.com/v1/archive?latitude='+LAT+'&longitude='+LON+'&hourly=temperature_2m,precipitation,relative_humidity_2m&start_date='+fmt(h90)+'&end_date='+fmt(hEnd)+'&timezone='+encodeURIComponent(TZ)).then(r=>r.json())
+  ]);
+  const ok=r=>r.status==='fulfilled'?r.value:null;
+  return{main:ok(main),aq:ok(aq),flood:ok(flood),icon:ok(iconM),gfs:ok(gfsM),ecmwf:ok(ecmwfM),hist:ok(hist)};
+}
+
+function buildUI(data){
+  const{main,aq,flood,icon,gfs,ecmwf,hist}=data;
+  if(!main||main.error)return'<div class="err">⚠️ Ana veri alınamadı: '+(main?.reason||'İnternet bağlantınızı kontrol edin.')+'</div>';
+  const c=main.current,h=main.hourly,d=main.daily;
+
+  // DÜZELTME 7: dpC null kontrolü — current'ta dew_point_2m direkt varsa kullan, yoksa hesapla
+  const dpC=c.dew_point_2m!=null?c.dew_point_2m:dpCalc(c.temperature_2m,c.relative_humidity_2m);
+  const dpCSafe=dpC!=null?dpC:0;
+
+  const minT7=Math.min(...d.temperature_2m_min.filter(v=>v!=null));
+  const today=todayStr();
+  // DÜZELTME 8: todayIdx — saatlik veri indexlerini doğru bul
+  const todayIdx=[];
+  h.time.forEach((t,i)=>{if(t.startsWith(today))todayIdx.push(i);});
+
+  const et0Today=d.et0_fao_evapotranspiration?.[0]||0;
+  const rainToday=d.precipitation_sum?.[0]||0;
+  const soilM=h.soil_moisture_0_to_1cm?.[todayIdx[8]??0]??null;
+
+  // Tarihsel veri
+  let chillH=0,gddElma=0,gddSeftali=0;
+  if(hist?.hourly?.temperature_2m){
+    const ht=hist.hourly.temperature_2m;
+    const htime=hist.hourly.time;
+    const yr=new Date().getFullYear();
+    const oct1=(yr-1)+'-10-01';
+    const feb1=yr+'-02-01';
+    chillH=utahChill(ht.filter((_,i)=>htime[i]>=oct1));
+    const dayMap={};
+    htime.forEach((t,i)=>{
+      if(t<feb1||ht[i]==null)return;
+      const day=t.split('T')[0];
+      if(!dayMap[day])dayMap[day]={mx:-99,mn:99};
+      dayMap[day].mx=Math.max(dayMap[day].mx,ht[i]);
+      dayMap[day].mn=Math.min(dayMap[day].mn,ht[i]);
+    });
+    for(const{mx,mn}of Object.values(dayMap)){
+      const avg=(mx+mn)/2;
+      gddElma+=Math.max(0,avg-4);
+      gddSeftali+=Math.max(0,avg-5);
+    }
+  }
+  for(let i=0;i<d.temperature_2m_max.length;i++){
+    const mx=d.temperature_2m_max[i],mn=d.temperature_2m_min[i];
+    if(mx==null||mn==null)continue;
+    const avg=(mx+mn)/2;
+    gddElma+=Math.max(0,avg-4);
+    gddSeftali+=Math.max(0,avg-5);
+  }
+  gddElma=Math.round(gddElma);
+  gddSeftali=Math.round(gddSeftali);
+
+  // DÜZELTME 6 uygulaması: 'elma' ve 'seftali' (küçük harf, emoji yok) geçiliyor
+  const appleP=phenoStage(gddElma,'elma');
+  const peachP=phenoStage(gddSeftali,'seftali');
+
+  const fb=fireblight(h.temperature_2m.slice(0,72),h.precipitation.slice(0,72));
+  const maxT7=Math.max(...d.temperature_2m_max.filter(v=>v!=null));
+  // DÜZELTME 9: avgRH null filtresi
+  const rhVals=h.relative_humidity_2m.slice(0,48).filter(v=>v!=null);
+  const avgRH=rhVals.length?rhVals.reduce((a,b)=>a+b,0)/rhVals.length:60;
+
+  const miteRisk=maxT7>30&&avgRH<40?{r:'Yüksek',b:'or'}:maxT7>25&&avgRH<55?{r:'Orta',b:'ye'}:{r:'Düşük',b:'gr'};
+
+  let cmDD=0;
+  for(let i=0;i<d.temperature_2m_max.length;i++){
+    const mx=d.temperature_2m_max[i],mn=d.temperature_2m_min[i];
+    if(mx!=null&&mn!=null)cmDD+=Math.max(0,(mx+mn)/2-10);
+  }
+  cmDD=Math.round(cmDD);
+  const cmRisk=cmDD<50?{r:'Düşük',b:'gr'}:cmDD<150?{r:'Orta',b:'ye'}:cmDD<300?{r:'Yüksek',b:'or'}:{r:'Çok Yüksek',b:'re'};
+
+  // DÜZELTME 10: CAPE null filtresi
+  const capeVals=(h.cape||[]).filter(v=>v!=null);
+  const maxCAPE=capeVals.length?Math.max(...capeVals):0;
+  const hailCls=maxCAPE>2000?'hi':maxCAPE>800?'med':'low';
+  const hailMsg=maxCAPE>2000?'⛈ DOLU RİSKİ YÜKSEK — CAPE: '+maxCAPE+' J/kg':maxCAPE>800?'⚠️ Orta Dolu Riski — CAPE: '+maxCAPE+' J/kg':'✅ Dolu riski düşük (CAPE: '+maxCAPE+' J/kg)';
+
+  let frostCls='safe',frostMsg='';
+  if(minT7<=-4){frostCls='danger';frostMsg='⚠️ SERT DON! Min '+minT7.toFixed(1)+'°C — Acil önlem alın'}
+  else if(minT7<=0){frostCls='danger';frostMsg='❄️ DON RİSKİ! Min '+minT7.toFixed(1)+'°C — elma & şeftali tehlikede'}
+  else if(minT7<=2){frostCls='warning';frostMsg='🟠 Don Riski: Min '+minT7.toFixed(1)+'°C — çiçek döneminde örtü hazırlayın'}
+  else if(minT7<=5){frostCls='caution';frostMsg='🟡 Düşük Don Riski: Min '+minT7.toFixed(1)+'°C — takipte kalın'}
+  else{frostMsg='✅ Don riski yok — Min: '+minT7.toFixed(1)+'°C'}
+
+  const wsp=c.wind_speed_10m,rhC=c.relative_humidity_2m,tmpC=c.temperature_2m;
+  const dewGap=dpC!=null?(tmpC-dpC):10;
+  let sprayB,sprayMsg;
+  if(wsp>20){sprayB='re';sprayMsg='Rüzgar >20 km/s — İlaçlama UYGUN DEĞİL'}
+  else if(tmpC>28){sprayB='or';sprayMsg='Sıcaklık >28°C — ilaç hızla buharlaşır'}
+  else if(rhC>85){sprayB='ye';sprayMsg='Yüksek nem — ilaç yavaş kurur, mantar riski'}
+  else if(dewGap<3){sprayB='ye';sprayMsg='Çiy noktasına yakın — erken sabah ilaçlamayın'}
+  else if(wsp>10){sprayB='ye';sprayMsg='Hafif rüzgar — ilaç kayabilir'}
+  else{sprayB='gr';sprayMsg='İlaçlama koşulları UYGUN — ideal pencere'}
+
+  const aqiNow=aq?.hourly?.european_aqi?.[0];
+  const aqiColor=aqiNow==null?'#94a3b8':aqiNow<20?'#4ade80':aqiNow<40?'#a3e635':aqiNow<60?'#facc15':aqiNow<80?'#fb923c':'#ef4444';
+  const aqiLabel=aqiNow==null?'—':aqiNow<20?'Çok İyi':aqiNow<40?'İyi':aqiNow<60?'Orta':aqiNow<80?'Kötü':'Çok Kötü';
+
+  // DÜZELTME 11: flood verisi null/undefined kontrolü güçlendirildi
+  const rd=flood?.daily?.river_discharge;
+  const rdFiltered=rd?rd.filter(v=>v!=null):[];
+  const floodMax=rdFiltered.length?Math.max(...rdFiltered):null;
+  const floodRisk=floodMax==null?'—':floodMax<5?'Düşük':floodMax<20?'Normal':floodMax<50?'Yüksek':'Kritik';
+  const floodB=floodMax==null?'bl':floodMax<20?'gr':floodMax<50?'ye':'re';
+
+  // DÜZELTME 12: sunrise/sunset formatı fmtT ile düzgün parse ediliyor
+  const sr=d.sunrise?.[0]?fmtT(d.sunrise[0]):'—';
+  const ss=d.sunset?.[0]?fmtT(d.sunset[0]):'—';
+  // DÜZELTME 13: Gün uzunluğu hesabı — ISO string doğrudan Date'e verilebilir
+  let dlH='—';
+  if(d.sunrise?.[0]&&d.sunset?.[0]){
+    try{
+      const srD=new Date(d.sunrise[0]);
+      const ssD=new Date(d.sunset[0]);
+      if(!isNaN(srD)&&!isNaN(ssD))dlH=((ssD-srD)/3600000).toFixed(1);
+    }catch(e){}
+  }
+
+  const moonNow=moonInfo(new Date());
+  const bioNow=bioDay(moonNow.phase);
+  const irrI=irrigAssess(et0Today,rainToday,soilM);
+
+  let o='';
+
+  // Anlık durum kartı
+  o+='<div class="cc"><div class="cm"><div class="ci">'+wi(c.weather_code)+'</div><div><div class="ct" style="'+tc(c.temperature_2m)+'">'+fT(c.temperature_2m)+'</div><div class="cd">'+wt(c.weather_code)+'</div><div class="cf">Hissedilen: '+fT(c.apparent_temperature)+' • Çiy Noktası: '+fT(dpC)+'</div></div></div>'
+  +'<div class="cs">'
+  +'<div class="si"><div class="sl">Rüzgar</div><div class="sv">'+wdArrow(c.wind_direction_10m)+wsp+' km/s</div><div style="font-size:.65rem;color:var(--mu)">'+wdFull(c.wind_direction_10m)+'</div></div>'
+  +'<div class="si"><div class="sl">Nem</div><div class="sv">'+rhC+'%</div></div>'
+  +'<div class="si"><div class="sl">Basınç</div><div class="sv">'+(c.surface_pressure?.toFixed(0)||'—')+' hPa</div></div>'
+  +'<div class="si"><div class="sl">Gün Uzunluğu</div><div class="sv">'+dlH+' saat</div></div>'
+  +'<div class="si"><div class="sl">Ay</div><div class="sv">'+moonNow.emoji+' '+moonNow.name.split(' ')[0]+'</div></div>'
+  +'<div class="si"><div class="sl">Hava Kalitesi</div><div class="sv" style="color:'+aqiColor+'">'+(aqiNow!=null?aqiNow+' ('+aqiLabel+')':'—')+'</div></div>'
+  +'</div></div>';
+
+  o+='<div class="fa '+frostCls+'">'+frostMsg+'</div>';
+  o+='<div class="hail-banner '+hailCls+'">'+hailMsg+'</div>';
+
+  // Sekmeler
+  const TABS=[['t-genel','🏠 Genel'],['t-hourly','⏰ Saatlik'],['t-frost','❄️ Don'],
+    ['t-model','🌍 Çok Model'],['t-pheno','🌸 Fenoloji'],['t-soil','🌱 Toprak'],
+    ['t-aq','💨 Hava Kalitesi'],['t-flood','🌊 Sel'],['t-pest','🐛 Zararlı'],['t-moon','🌙 Ay & Takvim']];
+  o+='<div class="tab-wrap"><div class="tabs">';
+  TABS.forEach(([id,lbl],i)=>o+='<button class="tab'+(i===0?' active':'')+'" onclick="switchTab(\''+id+'\')">'+lbl+'</button>');
+  o+='</div></div>';
+
+  // ─── TAB: GENEL ───────────────────────────────────────────
+  o+='<div id="t-genel" class="tp active"><div class="sect-title">7 Günlük Tahmin</div><div class="fg">';
+  d.time.forEach((ds,i)=>{
+    const mn=d.temperature_2m_min[i],mx=d.temperature_2m_max[i];
+    const isFrost=mn!=null&&mn<=2;
+    const domDir=d.wind_direction_10m_dominant?.[i];
+    const pp=d.precipitation_probability_max?.[i];
+    // DÜZELTME 14: 7 günlük kartta wi(0) yerine günlük hava kodu yok — genel kod tahmin edilemiyor
+    // Open-Meteo daily'de weather_code mevcut değil, saatlik'ten gün ortası (saat 12) al
+    const dayHourIdx=h.time.findIndex(t=>t.startsWith(ds+'T12'));
+    const dayWC=dayHourIdx>=0?h.weather_code?.[dayHourIdx]:null;
+    o+='<div class="dc'+(isFrost?' hf':'')+'" onclick="showDayModal(\''+ds+'\')" style="cursor:pointer" title="'+dn(ds,false)+' 24 saatlik detay"><div class="dn">'+dn(ds,true)+'</div><div class="dd">'+dd(ds)+'</div>'
+    +'<div class="di">'+wi(dayWC)+'</div>'
+    +'<div class="dt"><span class="dmax">'+(mx!=null?mx.toFixed(1)+'°':'')+'</span><span class="dmin">'+(mn!=null?mn.toFixed(1)+'°':'')+'</span></div>'
+    +'<div style="font-size:.68rem;color:var(--mu);margin-top:3px">💧'+(d.precipitation_sum[i]?.toFixed(1)||0)+'mm '+(domDir!=null?wdArrow(domDir)+wdShort(domDir):'')+'</div>'
+    +(pp!=null?'<div style="font-size:.64rem;color:'+(pp>=70?'#ef4444':pp>=40?'#fb923c':pp>=20?'#facc15':'#93c5fd')+';font-weight:600">🌧'+pp+'%</div>':'')
+    +(isFrost?'<div class="dfr">❄️ Don Risk</div>':'')
+    +'<div style="font-size:.6rem;color:var(--ac);margin-top:4px;opacity:.8">⏱ 24s detay</div>'
+    +'</div>';
+  });
+  o+='</div>';
+
+  // Tarımsal gösterge paneli
+  o+='<div class="sect-title" style="margin-top:16px">🌾 Tarımsal Gösterge Paneli</div><div class="agro-grid">';
+  o+='<div class="agro-card"><h3>🍎 Elma</h3>'
+  +'<div class="agro-row"><span class="ak">Fenoloji</span><span class="av">'+appleP.emoji+' '+appleP.name+'</span></div>'
+  +'<div class="agro-row"><span class="ak">GGG (4°C taban)</span><span class="av" style="color:var(--ac)">'+gddElma+'</span></div>'
+  +'<div class="agro-row"><span class="ak">Serinleme Saati</span><span class="av" style="color:'+(chillH>=1000?'var(--gr)':'var(--or)')+'">'+chillH+' s '+(chillH>=1000?'✅':'⚠️')+'</span></div>'
+  +'<div class="agro-row"><span class="ak">Ateş Yanıklığı</span><span class="av"><span class="badge '+fb.badge+'">'+fb.risk+'</span></span></div>'
+  +'<div class="agro-row"><span class="ak">İçkurdu Riski</span><span class="av"><span class="badge '+cmRisk.b+'">'+cmRisk.r+'</span></span></div>'
+  +'</div>';
+
+  o+='<div class="agro-card"><h3>🍑 Şeftali</h3>'
+  +'<div class="agro-row"><span class="ak">Fenoloji</span><span class="av">'+peachP.emoji+' '+peachP.name+'</span></div>'
+  +'<div class="agro-row"><span class="ak">GGG (5°C taban)</span><span class="av" style="color:var(--or)">'+gddSeftali+'</span></div>'
+  +'<div class="agro-row"><span class="ak">Serinleme</span><span class="av" style="color:'+(chillH>=800?'var(--gr)':'var(--or)')+'">'+( chillH>=800?'✅ Yeterli':'⚠️ Eksik: '+(800-chillH)+'s')+'</span></div>'
+  +'<div class="agro-row"><span class="ak">Kıvırcıklık Riski</span><span class="av"><span class="badge '+(dpCSafe>8&&rainToday>2?'ye':'gr')+'">'+(dpCSafe>8&&rainToday>2?'Orta':'Düşük')+'</span></span></div>'
+  +'<div class="agro-row"><span class="ak">Don Hasarı</span><span class="av" style="color:var(--fr)">Çiçek: -2°C</span></div>'
+  +'</div>';
+
+  o+='<div class="agro-card"><h3>💧 Su & İklim</h3>'
+  +'<div class="agro-row"><span class="ak">Sulama</span><span class="av"><span class="badge '+irrI.badge+'">'+irrI.level+'</span></span></div>'
+  +'<div class="agro-row"><span class="ak">ET0 (bugün)</span><span class="av">'+et0Today.toFixed(2)+' mm</span></div>'
+  +'<div class="agro-row"><span class="ak">İlaçlama</span><span class="av"><span class="badge '+sprayB+'">'+( sprayB==='gr'?'Uygun':'Dikkat')+'</span></span></div>'
+  +'<div class="agro-row"><span class="ak">Kırmızı Örümcek</span><span class="av"><span class="badge '+miteRisk.b+'">'+miteRisk.r+'</span></span></div>'
+  +'<div class="agro-row"><span class="ak">Sel Riski</span><span class="av"><span class="badge '+floodB+'">'+floodRisk+'</span></span></div>'
+  +'</div>';
+
+  o+='<div class="agro-card"><h3>🌙 Biyodinamik & Gökyüzü</h3>'
+  +'<div class="agro-row"><span class="ak">Ay Evresi</span><span class="av">'+moonNow.emoji+' '+moonNow.name+'</span></div>'
+  +'<div class="agro-row"><span class="ak">Biyodinamik Gün</span><span class="av">'+bioNow.emoji+' '+bioNow.type+' Günü</span></div>'
+  +'<div class="agro-row"><span class="ak">Gün Uzunluğu</span><span class="av">'+dlH+' saat</span></div>'
+  +'<div class="agro-row"><span class="ak">Dolu Riski</span><span class="av"><span class="badge '+(hailCls==='low'?'gr':hailCls==='med'?'ye':'re')+'">'+(hailCls==='low'?'Düşük':hailCls==='med'?'Orta':'Yüksek')+'</span></span></div>'
+  +'<div class="agro-row"><span class="ak">Hava Kalitesi</span><span class="av" style="color:'+aqiColor+'">'+(aqiNow!=null?aqiNow+' — '+aqiLabel:'—')+'</span></div>'
+  +'</div>';
+  o+='</div></div>';
+
+  // ─── TAB: SAATLİK ───────────────────────────────────────────
+  o+='<div id="t-hourly" class="tp">';
+
+  // 24 saatlik özet: yağış ihtimali bar grafiği
+  o+='<div class="sect-title">24 Saatlik Yağış İhtimali Özeti</div>';
+  o+='<div style="background:var(--sf);border:1px solid var(--br);border-radius:var(--ra);padding:14px 16px;margin-bottom:14px">';
+  o+='<div style="display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:flex-end;height:60px;margin-bottom:6px">';
+  h.precipitation_probability?.slice(0,24).forEach((v,i)=>{
+    const clr=v==null?'#334155':v>=70?'#ef4444':v>=40?'#fb923c':v>=20?'#facc15':'#93c5fd';
+    const ht=v!=null?Math.max(4,Math.round(v*0.6)):4;
+    const t=h.time?.[i];
+    o+='<div title="'+(t?t.substring(11,16):'')+': '+(v!=null?v+'%':'—')+'" style="background:'+clr+';height:'+ht+'px;border-radius:2px 2px 0 0;cursor:default"></div>';
+  });
+  o+='</div>';
+  // Saat etiketleri — sadece 0,6,12,18,23
+  o+='<div style="display:grid;grid-template-columns:repeat(24,1fr);gap:2px">';
+  h.time?.slice(0,24).forEach((t,i)=>{
+    const hr=t?parseInt(t.substring(11,13)):null;
+    const show=hr===0||hr===6||hr===12||hr===18||hr===23;
+    o+='<div style="font-size:.55rem;color:var(--mu);text-align:center">'+(show&&hr!=null?hr+'s':'')+'</div>';
+  });
+  o+='</div>';
+  // Özet istatistikler
+  const pp24=h.precipitation_probability?.slice(0,24).filter(v=>v!=null)||[];
+  const ppMax24=pp24.length?Math.max(...pp24):null;
+  const ppAvg24=pp24.length?Math.round(pp24.reduce((a,b)=>a+b,0)/pp24.length):null;
+  const ppHighHours=pp24.filter(v=>v>=40).length;
+  o+='<div style="display:flex;gap:14px;margin-top:10px;flex-wrap:wrap">';
+  o+='<div style="background:var(--sf2);border-radius:8px;padding:8px 12px;flex:1;min-width:80px;text-align:center"><div style="font-size:.62rem;color:var(--mu);text-transform:uppercase">Maks İhtimal</div><div style="font-size:1.2rem;font-weight:800;color:'+(ppMax24>=70?'#ef4444':ppMax24>=40?'#fb923c':ppMax24>=20?'#facc15':'#93c5fd')+'">'+(ppMax24!=null?ppMax24+'%':'—')+'</div></div>';
+  o+='<div style="background:var(--sf2);border-radius:8px;padding:8px 12px;flex:1;min-width:80px;text-align:center"><div style="font-size:.62rem;color:var(--mu);text-transform:uppercase">Ort. İhtimal</div><div style="font-size:1.2rem;font-weight:800;color:var(--ac)">'+(ppAvg24!=null?ppAvg24+'%':'—')+'</div></div>';
+  o+='<div style="background:var(--sf2);border-radius:8px;padding:8px 12px;flex:1;min-width:80px;text-align:center"><div style="font-size:.62rem;color:var(--mu);text-transform:uppercase">Riskli Saat</div><div style="font-size:1.2rem;font-weight:800;color:'+(ppHighHours>=6?'#ef4444':ppHighHours>=3?'#fb923c':'#4ade80')+'">'+ppHighHours+'s</div></div>';
+  // Yağış toplam tahmini
+  const rain24=h.precipitation?.slice(0,24).filter(v=>v!=null).reduce((a,b)=>a+b,0)||0;
+  o+='<div style="background:var(--sf2);border-radius:8px;padding:8px 12px;flex:1;min-width:80px;text-align:center"><div style="font-size:.62rem;color:var(--mu);text-transform:uppercase">Tahmini Yağış</div><div style="font-size:1.2rem;font-weight:800;color:var(--ac)">'+rain24.toFixed(1)+' mm</div></div>';
+  o+='</div></div>';
+
+  o+='<div style="overflow-x:auto"><table class="htbl"><thead><tr><th>Saat</th><th></th><th>Sıcaklık</th><th>Çiy</th><th>Nem</th><th>Rüzgar</th><th>Yön</th><th>Yağış</th><th>🌧 İht.</th><th>UV</th><th>Görüş</th></tr></thead><tbody>';
+  // DÜZELTME: Saatlik tablodaki "şu anki saat" tespiti artık yerel saat dilimine (TZ) göre yapılıyor.
+  // Eskiden UTC (toISOString) kullanıldığı için +03 farkından dolayı her zaman 13:00 satırı aktif kalıyordu.
+  // Yeni kod: toLocaleString ile TZ='Europe/Istanbul' kullanılarak tam yerel saat alınıyor.
+  const nowLocal = new Date().toLocaleString('sv-SE', {timeZone: TZ});
+  const nowISO = nowLocal.replace(' ', 'T').substring(0,13);
+  // Şu anki saatin index'ini _hi'ye ata — modal navigasyonu doğru başlasın
+  const nowHourIdx=h.time.findIndex(t=>t.substring(0,13)===nowISO);
+  if(nowHourIdx>=0)_hi=nowHourIdx;
+  h.time.slice(0,48).forEach((t,i)=>{
+    const isNow=t.substring(0,13)===nowISO;
+    // DÜZELTME 15: dpCalc null güvenli — h değerleri null olabilir
+    const dpVRaw=dpCalc(h.temperature_2m[i],h.relative_humidity_2m[i]);
+    const dpV=dpVRaw!=null?dpVRaw:0;
+    const vis=h.visibility?.[i];
+    const prec=h.precipitation[i];
+    o+='<tr class="'+(isNow?'active-row':'')+'" onclick="showModal('+i+')">'
+    +'<td>'+t.substring(11,16)+'</td>'
+    +'<td>'+wi(h.weather_code?.[i])+'</td>'
+    +'<td style="'+tc(h.temperature_2m[i])+'">'+fT(h.temperature_2m[i])+'</td>'
+    +'<td style="color:var(--fr);font-size:.8rem">'+dpV.toFixed(1)+'°</td>'
+    +'<td>'+(h.relative_humidity_2m[i]!=null?h.relative_humidity_2m[i]+'%':'—')+'</td>'
+    +'<td>'+(h.wind_speed_10m[i]?.toFixed(0)||'—')+' <span style="color:var(--mu);font-size:.72rem">km/s</span></td>'
+    +'<td style="font-size:.75rem;color:var(--mu)">'+wdArrow(h.wind_direction_10m[i])+wdShort(h.wind_direction_10m[i])+'</td>'
+    +'<td style="color:var(--ac)">'+(prec>0?prec.toFixed(1)+'mm':'—')+'</td>'
+    +(()=>{const pp=h.precipitation_probability?.[i];const ppC=pp==null?'var(--mu)':pp>=70?'#ef4444':pp>=40?'#fb923c':pp>=20?'#facc15':'#93c5fd';return '<td style="color:'+ppC+';font-weight:600">'+(pp!=null?pp+'%':'—')+'</td>';})()
+    +'<td style="color:var(--ye)">'+(h.uv_index?.[i]?.toFixed(1)||'—')+'</td>'
+    +'<td style="font-size:.72rem;color:var(--mu)">'+(vis!=null?(vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km'):'—')+'</td>'
+    +'</tr>';
+  });
+  o+='</tbody></table></div></div>';
+
+  // ─── TAB: DON ───────────────────────────────────────────────
+  o+='<div id="t-frost" class="tp"><div class="sect-title">Don Analizi — 7 Günlük</div><div class="frost-grid">';
+  d.time.forEach((ds,i)=>{
+    const mn=d.temperature_2m_min[i],mx=d.temperature_2m_max[i];
+    let fc='f3',fl='✅ Güvenli',clr='color:var(--gr)';
+    if(mn!=null){
+      if(mn<=-4){fc='f0';fl='🔴 SERT DON';clr='color:#ef4444'}
+      else if(mn<=0){fc='f0';fl='❄️ DON';clr='color:#f87171'}
+      else if(mn<=2){fc='f1';fl='🟠 Don Riski';clr='color:#fb923c'}
+      else if(mn<=5){fc='f2';fl='🟡 Düşük Risk';clr='color:#facc15'}
+    }
+    // DÜZELTME 12 uygulaması: fmtT ISO formatını doğru parse ediyor
+    const srI=d.sunrise?.[i]?fmtT(d.sunrise[i]):'—';
+    const ssI=d.sunset?.[i]?fmtT(d.sunset[i]):'—';
+    o+='<div class="frost-card '+fc+'">'
+    +'<div style="font-size:.76rem;font-weight:700;color:var(--mu)">'+dn(ds,false)+' '+dd(ds)+'</div>'
+    +'<div style="'+clr+';font-weight:700;font-size:.85rem;margin:5px 0">'+fl+'</div>'
+    +'<div style="font-size:1.3rem;font-weight:800;'+clr+'">'+(mn!=null?mn.toFixed(1)+'°C':'—')+'</div>'
+    +'<div style="color:var(--or);font-size:.8rem;margin-top:2px">Max: '+(mx!=null?mx.toFixed(1)+'°C':'—')+'</div>'
+    +'<div style="font-size:.68rem;color:var(--mu);margin-top:6px">🌅'+srI+' 🌇'+ssI+'</div>'
+    +'<div style="font-size:.66rem;color:var(--mu)">💧'+(d.precipitation_sum[i]?.toFixed(1)||0)+'mm</div>'
+    +'</div>';
+  });
+  o+='</div><div class="tip-box" style="margin-top:12px"><strong>Don Koruması:</strong> +5→0°C örtü hazırla | 0→-2°C yağmurlama/örtme | -2→-4°C acil örtme | &lt;-4°C kritik kayıp<br><strong>Şeftali:</strong> Tomurcuk -4°C | Açık çiçek -2°C • <strong>Elma:</strong> Tomurcuk -4°C | Taç yaprak -2°C | Küçük meyve -1°C<br><strong>Don gecesi yağmurlama:</strong> Buz latent ısı verir ve meyve yüzeyini korur (0°C\'de tutar)</div></div>';
+
+  // ─── TAB: ÇOKLU MODEL ───────────────────────────────────────
+  o+='<div id="t-model" class="tp"><div class="sect-title">🇩🇪 ICON / 🇺🇸 GFS / 🇪🇺 ECMWF IFS — Konsensüs Karşılaştırması</div>';
+  o+='<div class="mm-grid"><table class="mm-tbl"><thead><tr><th>Gün</th>';
+  [['🇩🇪 ICON',icon],['🇺🇸 GFS',gfs],['🇪🇺 ECMWF',ecmwf]].forEach(([n])=>o+='<th colspan="3" style="color:var(--ac);text-align:center">'+n+'</th>');
+  o+='</tr><tr><th></th>';
+  ['🇩🇪 ICON','🇺🇸 GFS','🇪🇺 ECMWF'].forEach(()=>o+='<th class="mdl">Max</th><th class="mdl">Min</th><th class="mdl">Yağış</th>');
+  o+='</tr></thead><tbody>';
+  d.time.forEach((ds,i)=>{
+    const mxVals=[icon,gfs,ecmwf].map(m=>m?.daily?.temperature_2m_max?.[i]).filter(v=>v!=null);
+    const spread=mxVals.length>1?Math.max(...mxVals)-Math.min(...mxVals):0;
+    const spreadColor=spread>3?'#ef4444':spread>1.5?'#facc15':'#4ade80';
+    o+='<tr><td style="font-size:.78rem"><div style="color:var(--mu)">'+dn(ds,true)+' '+dd(ds)+'</div>'+(mxVals.length>1?'<div style="font-size:.64rem;color:'+spreadColor+'">±'+(spread/2).toFixed(1)+'°</div>':'')+'</td>';
+    [[icon,'icon'],[gfs,'gfs'],[ecmwf,'ecmwf']].forEach(([m])=>{
+      const mx=m?.daily?.temperature_2m_max?.[i];
+      const mn=m?.daily?.temperature_2m_min?.[i];
+      const pr=m?.daily?.precipitation_sum?.[i];
+      o+='<td class="hi">'+(mx!=null?mx.toFixed(1)+'°':'—')+'</td><td class="lo">'+(mn!=null?mn.toFixed(1)+'°':'—')+'</td><td class="pr">'+(pr!=null?pr.toFixed(1):'—')+'</td>';
+    });
+    o+='</tr>';
+  });
+  o+='</tbody></table></div>';
+  o+='<div class="tip-box">Modeller arası fark (±°C) tahmin belirsizliğini gösterir. ±0.5°C: yüksek güven | ±1-2°C: orta güven | &gt;±2°C: belirsiz, alternatiflere hazırlıklı olun. <strong>ECMWF</strong> 4-7 gün aralığında genel üstünlük. <strong>ICON</strong> yerel topoğrafyayı daha iyi yansıtır (Gelendost vadisi etkisi). <strong>GFS</strong> genel sirkülasyon için güçlü.</div></div>';
+
+  // ─── TAB: FENOLOJİ ───────────────────────────────────────────
+  o+='<div id="t-pheno" class="tp"><div class="sect-title">Fenolojik Takvim — Elma & Şeftali</div>';
+  o+='<div class="ph-wrap">';
+
+  // DÜZELTME 16: renderPheno — isElma flag kullanılıyor, crop string karşılaştırması yok
+  function renderPheno(p,title,isElma,clr){
+    const gdd=isElma?gddElma:gddSeftali;
+    const flowerTarget=isElma?180:100;
+    const fruitTarget=isElma?280:200;
+    const harvestTarget=isElma?1200:900;
+    return '<div class="ph-card">'
+    +'<div style="font-size:.9rem;font-weight:700;color:var(--ac)">'+title+'</div>'
+    +'<div class="ph-stage">'+p.emoji+'</div>'
+    +'<div class="ph-name">'+p.name+'</div>'
+    +'<div class="ph-desc">'+p.desc+'</div>'
+    +'<div class="ph-bar"><div class="ph-fill" style="width:'+p.pct+'%;background:'+clr+'"></div></div>'
+    +'<div style="font-size:.72rem;color:var(--mu)">Dönem ilerleme: %'+p.pct+'</div>'
+    +'<div style="margin-top:10px"><div class="gdd-bar-wrap">'
+    +'<div class="gdd-bar"><span style="min-width:60px">Çiçek</span><div class="gdd-bar-track"><div class="gdd-bar-fill" style="width:'+Math.min(100,Math.round(gdd/flowerTarget*100))+'%;background:#f43f5e"></div></div><span style="min-width:40px;text-align:right">'+flowerTarget+' GGG</span></div>'
+    +'<div class="gdd-bar"><span style="min-width:60px">Meyve</span><div class="gdd-bar-track"><div class="gdd-bar-fill" style="width:'+Math.min(100,Math.round(gdd/fruitTarget*100))+'%;background:#fb923c"></div></div><span style="min-width:40px;text-align:right">'+fruitTarget+' GGG</span></div>'
+    +'<div class="gdd-bar"><span style="min-width:60px">Hasat</span><div class="gdd-bar-track"><div class="gdd-bar-fill" style="width:'+Math.min(100,Math.round(gdd/harvestTarget*100))+'%;background:#4ade80"></div></div><span style="min-width:40px;text-align:right">'+harvestTarget+' GGG</span></div>'
+    +'</div><div style="margin-top:6px;font-size:.82rem"><span style="color:var(--mu)">Birikmiş GGG:</span> <strong style="color:'+clr+'">'+gdd+'</strong></div></div>'
+    +'</div>';
+  }
+
+  o+=renderPheno(appleP,'🍎 Elma Fenolojisi',true,'linear-gradient(90deg,#38bdf8,#4ade80)');
+  o+=renderPheno(peachP,'🍑 Şeftali Fenolojisi',false,'linear-gradient(90deg,#fb923c,#fbbf24)');
+  o+='</div>';
+
+  // Serinleme saatleri
+  o+='<div class="sect-title" style="margin-top:16px">Serinleme Saatleri (Utah Modeli) — Kış Dinlenmesi</div>';
+  o+='<div class="ch-grid">'
+  +'<div class="ch-card"><div class="ch-lbl">Serinleme Saati<br>(1 Ekim\'den itibaren)</div>'
+  +'<div class="ch-val" style="color:'+(chillH>=1000?'#4ade80':chillH>=700?'#facc15':'#fb923c')+'">'+chillH+'</div>'
+  +'<div class="progress"><div class="progress-fill" style="width:'+Math.min(100,chillH/1200*100)+'%;background:'+(chillH>=1000?'#4ade80':'#fb923c')+'"></div></div>'
+  +'<div style="font-size:.68rem;color:var(--mu);margin-top:4px">Hedef: 1000-1200 saat (Utah modeli)</div></div>'
+
+  +'<div class="ch-card"><div class="ch-lbl">🍎 Elma Serinleme</div>'
+  +'<div class="ch-val">'+Math.min(100,Math.round(chillH/1000*100))+'%</div>'
+  +'<div style="font-size:.8rem;margin-top:6px">'+(chillH>=1000?'<span style="color:#4ade80">✅ Tamamlandı</span>':'<span style="color:#fb923c">⏳ Eksik: '+(1000-chillH)+' saat</span>')+'</div>'
+  +'<div style="font-size:.7rem;color:var(--mu);margin-top:4px">İhtiyaç: 1000-1100 saat</div></div>'
+
+  +'<div class="ch-card"><div class="ch-lbl">🍑 Şeftali Serinleme</div>'
+  +'<div class="ch-val">'+Math.min(100,Math.round(chillH/800*100))+'%</div>'
+  +'<div style="font-size:.8rem;margin-top:6px">'+(chillH>=800?'<span style="color:#4ade80">✅ Tamamlandı</span>':'<span style="color:#facc15">⏳ Eksik: '+(800-chillH)+' saat</span>')+'</div>'
+  +'<div style="font-size:.7rem;color:var(--mu);margin-top:4px">İhtiyaç: 700-900 saat</div></div>'
+  +'</div>';
+  o+='<div class="tip-box">Serinleme eksikliği: geç & düzensiz çiçeklenme, düşük meyve tutumu, kalite bozulması. Yaka bölgesi tarihsel ort. \~1100 saat — elma için ideal. Utah modeli: 2.5-9.1°C = +1 saat; 16-18°C = -0.5 saat; >18°C = -1 saat (Ocak tadilat etkisi dahil).</div></div>';
+
+  // ─── TAB: TOPRAK & SULAMA ───────────────────────────────────
+  o+='<div id="t-soil" class="tp"><div class="sect-title">Toprak Sıcaklığı & Nem</div><div class="soil-grid">';
+  const soilTLayers=[['Yüzey (0 cm)','soil_temperature_0cm','#fb923c'],['Sığ (6 cm)','soil_temperature_6cm','#f59e0b'],['Orta (18 cm)','soil_temperature_18cm','#fbbf24']];
+  const refIdx=todayIdx[12]??0;
+  soilTLayers.forEach(([lbl,key,clr])=>{
+    const v=h[key]?.[refIdx];
+    const stat=v==null?'—':v<5?'❄️ Soğuk — kök aktivitesi yok':v<10?'🟡 Serin — yavaş büyüme':v<20?'🟢 İdeal kök gelişimi':v<30?'🟠 Sıcak — su stresi':'🔴 Çok sıcak — hasar riski';
+    o+='<div class="soil-card"><div class="soil-depth">'+lbl+'</div><div class="soil-val" style="color:'+clr+'">'+(v!=null?v.toFixed(1)+'°C':'—')+'</div>'+(v!=null?'<div class="soil-bar"><div class="soil-fill" style="width:'+Math.min(100,(v+5)/40*100)+'%;background:'+clr+'"></div></div>':'')+'<div style="font-size:.7rem;color:var(--mu);margin-top:4px">'+stat+'</div></div>';
+  });
+
+  const soilRefIdx=todayIdx[10]??0;
+  const soilMLayers=[['Nem 0-1 cm','soil_moisture_0_to_1cm'],['Nem 1-3 cm','soil_moisture_1_to_3cm']];
+  soilMLayers.forEach(([lbl,key])=>{
+    const v=h[key]?.[soilRefIdx];
+    // DÜZELTME 17: Toprak nemi m³/m³ cinsinden — tipik değerler 0.05-0.45 arası
+    // %100 = 0.40 m³/m³ olarak normalize edildi (doyma kapasitesi \~0.40)
+    const pct=v!=null?Math.min(100,Math.round(v/0.40*100)):null;
+    const clr=pct==null?'#94a3b8':pct<20?'#ef4444':pct<35?'#fb923c':pct<70?'#4ade80':'#38bdf8';
+    const lv=pct==null?'—':pct<20?'Çok Kuru — Acil Sulama':pct<35?'Kuru — Sulama Gerekli':pct<70?'Yeterli Nem':pct<90?'Nemli':'Aşırı Nemli';
+    // Ham değeri de göster (m³/m³ ve % olarak)
+    const displayVal=v!=null?((v*100).toFixed(1)+'% ('+v.toFixed(3)+' m³/m³)'):'—';
+    o+='<div class="soil-card"><div class="soil-depth">'+lbl+'</div><div class="soil-val" style="color:'+clr+';font-size:1.1rem">'+(v!=null?(v*100).toFixed(1)+'%':'—')+'</div>'+(pct!=null?'<div class="soil-bar"><div class="soil-fill" style="width:'+pct+'%;background:'+clr+'"></div></div>':'')+'<div style="font-size:.7rem;color:'+clr+';margin-top:4px">'+lv+'</div><div style="font-size:.64rem;color:var(--mu)">'+displayVal+'</div></div>';
+  });
+  o+='</div>';
+
+  o+='<div class="sect-title" style="margin-top:14px">ET0 & Sulama Tavsiyesi</div><div class="irr-card">'
+  +'<div class="irr-row"><span class="ak">Bugün ET0 (FAO-56 Penman-Monteith)</span><span class="av">'+et0Today.toFixed(2)+' mm</span></div>'
+  +'<div class="irr-row"><span class="ak">Bugün Yağış</span><span class="av" style="color:var(--ac)">'+rainToday.toFixed(1)+' mm</span></div>'
+  +'<div class="irr-row"><span class="ak">Net Su Açığı</span><span class="av" style="color:'+(( et0Today-rainToday)>2?'var(--or)':'var(--gr)')+'">'+( et0Today-rainToday).toFixed(2)+' mm</span></div>'
+  +'<div class="irr-row"><span class="ak">7 Günlük ET0 Toplamı</span><span class="av">'+(d.et0_fao_evapotranspiration?.reduce((a,b)=>a+(b||0),0).toFixed(1)||'—')+' mm</span></div>'
+  +'<div class="irr-row"><span class="ak">7 Günlük Yağış</span><span class="av" style="color:var(--ac)">'+(d.precipitation_sum?.reduce((a,b)=>a+(b||0),0).toFixed(1)||'—')+' mm</span></div>'
+  +'<div class="irr-row" style="align-items:flex-start;flex-direction:column;gap:4px"><span class="ak" style="font-size:.82rem;font-weight:700">Sulama Tavsiyesi</span><div style="display:flex;align-items:center;gap:8px"><span class="badge '+irrI.badge+'" style="font-size:.76rem;padding:4px 12px">'+irrI.level+'</span><span style="font-size:.76rem;color:var(--mu)">'+irrI.tip+'</span></div></div>'
+  +'</div>';
+
+  o+='<div class="sect-title" style="margin-top:14px">ET0 Trendi (7 Gün)</div><div class="gdd-bar-wrap">';
+  const maxET=Math.max(...d.et0_fao_evapotranspiration.filter(v=>v!=null),0.1);
+  d.time.forEach((ds,i)=>{
+    const v=d.et0_fao_evapotranspiration[i];
+    const clr=v>5?'#ef4444':v>3?'#fb923c':v>1.5?'#facc15':'#4ade80';
+    o+='<div class="gdd-bar"><span style="min-width:50px">'+dn(ds,true)+'</span><div class="gdd-bar-track"><div class="gdd-bar-fill" style="width:'+Math.max(v>0?3:0,Math.round(v/maxET*100))+'%;background:'+clr+'"></div></div><span style="min-width:55px;text-align:right;color:'+clr+'">'+(v!=null?v.toFixed(2)+' mm':'—')+'</span></div>';
+  });
+  o+='</div><div class="tip-box">Damla sulama için katsayı: Elma Kc≈0.75 (vejetatif) — 1.1 (tam gelişim). Günlük sulama = ET0 × Kc × alan(m²). Toprak nem sensörleri 20-60 cm\'de yerleştirin. Şeftali Kc≈0.5-1.15.</div></div>';
+
+  // ─── TAB: HAVA KALİTESİ ─────────────────────────────────────
+  o+='<div id="t-aq" class="tp"><div class="sect-title">Hava Kalitesi — Avrupa AQI & Bileşenler</div>';
+  if(aq&&!aq.error){
+    const aqiV=aq.hourly.european_aqi?.[0];
+    const pm10=aq.hourly.pm10?.[0];
+    const pm25=aq.hourly.pm2_5?.[0];
+    const dust=aq.hourly.dust?.[0];
+    const uvAQ=aq.hourly.uv_index?.[0];
+    const aqiC=aqiV==null?'#94a3b8':aqiV<20?'#4ade80':aqiV<40?'#a3e635':aqiV<60?'#facc15':aqiV<80?'#fb923c':'#ef4444';
+    o+='<div class="aq-grid">'
+    +'<div class="aq-card"><div class="aq-lbl">AQI (Avrupa)</div><div class="aq-val" style="color:'+aqiC+'">'+(aqiV??'—')+'</div><div style="color:'+aqiC+';font-weight:700;font-size:.8rem">'+aqiLabel+'</div></div>'
+    +'<div class="aq-card"><div class="aq-lbl">PM10</div><div class="aq-val" style="color:'+(pm10>50?'#ef4444':pm10>25?'#facc15':'#4ade80')+'">'+(pm10!=null?pm10.toFixed(1):'—')+'</div><div style="font-size:.68rem;color:var(--mu)">μg/m³ (sınır: 50)</div></div>'
+    +'<div class="aq-card"><div class="aq-lbl">PM2.5</div><div class="aq-val" style="color:'+(pm25>25?'#ef4444':pm25>12?'#facc15':'#4ade80')+'">'+(pm25!=null?pm25.toFixed(1):'—')+'</div><div style="font-size:.68rem;color:var(--mu)">μg/m³ (sınır: 25)</div></div>'
+    +'<div class="aq-card"><div class="aq-lbl">Toz (Sahara)</div><div class="aq-val" style="color:'+(dust>50?'#ef4444':'#f1f5f9')+'">'+(dust!=null?dust.toFixed(1):'—')+'</div><div style="font-size:.68rem;color:var(--mu)">μg/m³</div></div>'
+    +'<div class="aq-card"><div class="aq-lbl">UV İndeks</div><div class="aq-val" style="color:'+(uvAQ>8?'#ef4444':uvAQ>5?'#fb923c':uvAQ>3?'#facc15':'#4ade80')+'">'+(uvAQ!=null?uvAQ.toFixed(1):'—')+'</div><div style="font-size:.68rem;color:var(--mu)">'+(uvAQ>8?'Çok Yüksek':uvAQ>5?'Yüksek':uvAQ>3?'Orta':'Düşük')+'</div></div>'
+    +'</div>';
+    o+='<div class="sect-title" style="margin-top:14px">24 Saatlik AQI Trendi</div><div class="gdd-bar-wrap">';
+    aq.hourly.european_aqi?.slice(0,24).forEach((v,i)=>{
+      const t=aq.hourly.time?.[i];
+      const clr=v==null?'#4ade80':v<20?'#4ade80':v<40?'#a3e635':v<60?'#facc15':v<80?'#fb923c':'#ef4444';
+      o+='<div class="gdd-bar"><span style="min-width:40px;font-size:.7rem">'+(t?t.substring(11,16):'')+'</span><div class="gdd-bar-track"><div class="gdd-bar-fill" style="width:'+(v!=null?Math.min(100,v)+'%':'0%')+';background:'+clr+'"></div></div><span style="min-width:30px;text-align:right;font-size:.72rem;color:'+clr+'">'+(v??'—')+'</span></div>';
+    });
+    o+='</div>';
+    o+='<div class="sect-title" style="margin-top:14px">24 Saatlik Yağış İhtimali</div><div class="gdd-bar-wrap">';
+    h.precipitation_probability?.slice(0,24).forEach((v,i)=>{
+      const t=h.time?.[i];
+      const clr=v==null?'#93c5fd':v>=70?'#ef4444':v>=40?'#fb923c':v>=20?'#facc15':'#93c5fd';
+      o+='<div class="gdd-bar"><span style="min-width:40px;font-size:.7rem">'+(t?t.substring(11,16):'')+'</span><div class="gdd-bar-track"><div class="gdd-bar-fill" style="width:'+(v!=null?v+'%':'0%')+';background:'+clr+'"></div></div><span style="min-width:40px;text-align:right;font-size:.72rem;color:'+clr+'">'+(v!=null?v+'%':'—')+'</span></div>';
+    });
+    o+='</div>';
+    o+='<div class="tip-box">Tarımsal etki: PM10>80 yaprak kirliliği ve stomal blokaj yapar. Sahara tozu (yüksek Dust) meyve yüzeyini boyayabilir — kalite kaybına dikkat. Yüksek UV güneş yanığı riski. AQI>60 ise sulama ile yaprak yüzeyini yıkayın. İlaçlama öncesi PM ve rüzgar birlikte değerlendirin.</div>';
+  }else{
+    o+='<div class="err">Hava kalitesi verisi alınamadı.</div>';
+  }
+  o+='</div>';
+
+  // ─── TAB: SEL & YAĞIŞ ──────────────────────────────────────
+  o+='<div id="t-flood" class="tp"><div class="sect-title">Sel & Nehir Akışı Riski (GloFAS Modeli)</div>';
+  o+='<div class="hail-banner '+hailCls+'" style="margin-bottom:12px">'+hailMsg+'</div>';
+  // DÜZELTME 11 uygulaması: flood null kontrolü
+  if(flood&&!flood.error&&rd&&rdFiltered.length){
+    o+='<div class="flood-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">'
+    +'<div><div style="font-size:.75rem;color:var(--mu)">Tahmini Maks. Akış (7 gün)</div><div style="font-size:1.8rem;font-weight:800;color:var(--ac)">'+(floodMax?.toFixed(2)||'—')+' m³/s</div></div>'
+    +'<span class="badge '+floodB+'" style="font-size:.82rem;padding:6px 14px">'+floodRisk+'</span>'
+    +'</div><div class="gdd-bar-wrap">';
+    const maxRD=floodMax||1;
+    (flood.daily?.time||[]).forEach((ds,i)=>{
+      const v=rd[i];
+      if(v==null)return;
+      const pct=Math.max(v>0?3:0,Math.round(v/maxRD*100));
+      const clr=v>50?'#ef4444':v>20?'#fb923c':v>5?'#facc15':'#4ade80';
+      o+='<div class="gdd-bar"><span style="min-width:60px;font-size:.72rem">'+dn(ds,true)+' '+dd(ds)+'</span><div class="gdd-bar-track"><div class="gdd-bar-fill" style="width:'+pct+'%;background:'+clr+'"></div></div><span style="min-width:65px;text-align:right;font-size:.75rem;color:'+clr+'">'+v.toFixed(2)+' m³/s</span></div>';
+    });
+    o+='</div></div>';
+  }else{
+    o+='<div class="err">GloFAS nehir akışı verisi alınamadı.</div>';
+  }
+  o+='<div class="sect-title" style="margin-top:12px">Günlük Yağış (7 Gün)</div><div class="gdd-bar-wrap">';
+  const maxR7=Math.max(...d.precipitation_sum.filter(v=>v!=null),0.1);
+  d.time.forEach((ds,i)=>{
+    const v=d.precipitation_sum[i];
+    const clr=v>30?'#ef4444':v>15?'#fb923c':v>5?'#38bdf8':'#4ade80';
+    o+='<div class="gdd-bar"><span style="min-width:60px;font-size:.72rem">'+dn(ds,true)+' '+dd(ds)+'</span><div class="gdd-bar-track"><div class="gdd-bar-fill" style="width:'+Math.max(v>0?3:0,Math.round(v/maxR7*100))+'%;background:'+clr+'"></div></div><span style="min-width:55px;text-align:right;font-size:.75rem;color:'+clr+'">'+(v!=null?v.toFixed(1)+' mm':'—')+'</span></div>';
+  });
+  o+='</div><div class="tip-box">Sel Riski Seviyeleri: &lt;5 m³/s düşük | 5-20 normal | 20-50 yüksek | &gt;50 kritik. Gelendost çayı havzası için yağış uyarısı: &gt;30mm/gün dramatik yükseliş ihtimali. Dolu risk (CAPE): &lt;800 J/kg düşük | 800-2000 orta | &gt;2000 yüksek — hasadı ve ekipmanları korumaya alın.</div></div>';
+
+  // ─── TAB: ZARARLISI ─────────────────────────────────────────
+  o+='<div id="t-pest" class="tp"><div class="sect-title">Böcek, Zararlı & Hastalık Risk Analizi</div><div class="pest-grid">';
+  const pests=[
+    {e:'🔥',n:'Ateş Yanıklığı',s:'Erwinia amylovora',r:fb.risk,b:fb.badge,tip:'EIP: '+fb.eip+' | '+(fb.risk==='Düşük'?'İzleme yeterli':fb.risk==='Orta'?'Önleyici bakır uygula (çiçek öncesi)':fb.risk==='Yüksek'?'Streptomisin gerekli, çiçekleri koru':'ACIL streptomisin/kasugamisin')},
+    {e:'🐛',n:'Elma İçkurdu',s:'Cydia pomonella',r:cmRisk.r,b:cmRisk.b,tip:'Biofix GGG (10°C taban): '+cmDD+' | '+(cmDD<50?'Feromon tuzakları kur':cmDD<150?'İlk nesil uçuşu başladı':cmDD<300?'Yoğun uçuş — ilaçla':'2. nesil riski — dikkat')},
+    {e:'🕷️',n:'Kırmızı Örümcek',s:'Panonychus ulmi',r:miteRisk.r,b:miteRisk.b,tip:'Max '+maxT7.toFixed(1)+'°C, ort. nem %'+avgRH.toFixed(0)+'. '+(maxT7>30&&avgRH<40?'Kükürt/abamektin uygula':'Yaprak altlarını düzenli kontrol et')},
+    {e:'🌿',n:'Şeftali Yaprak Kıvırcıklığı',s:'Taphrina deformans',r:dpCSafe>8&&rainToday>2?'Orta':'Düşük',b:dpCSafe>8&&rainToday>2?'ye':'gr',tip:'Dormant dönemde bakır oksiklorür kritik. Islak+10-20°C kombinasyonu risk. Tomurcuk patlamasına kadar 2 uygulama önerilir.'},
+    {e:'🍂',n:'Meyve Monilya Çürüklüğü',s:'Monilinia spp.',r:rhC>80&&tmpC>15?'Yüksek':rhC>70?'Orta':'Düşük',b:rhC>80&&tmpC>15?'or':rhC>70?'ye':'gr',tip:'Hasat öncesi 2 hafta kritik. Yaralı meyveleri erken kaldır. Fludioxonil veya thiram kullan.'},
+    {e:'🦟',n:'Yaprak Biti (Aphid)',s:'Aphis pomi / Dysaphis',r:tmpC>15&&tmpC<25&&rhC>60?'Orta':'Düşük',b:tmpC>15&&tmpC<25&&rhC>60?'ye':'gr',tip:'15-25°C arası aktif. Sürgün uçları ve yaprak altlarını kontrol et. Doğal düşman koruyun (uğur böceği).'},
+    {e:'🐜',n:'Elma Mazısı',s:'Eriosoma lanigerum',r:tmpC>18?'Orta':'Düşük',b:tmpC>18?'ye':'gr',tip:'Pamuksu kitleler kabuklarda. Budama artıklarını yakın. Diklorphos ile kabuk ilaçlaması.'},
+    {e:'🦠',n:'Elma Karaleke',s:'Venturia inaequalis',r:rhC>85&&tmpC>10?'Yüksek':rhC>75?'Orta':'Düşük',b:rhC>85&&tmpC>10?'or':rhC>75?'ye':'gr',tip:'Mills tablosuna göre: 10°C+ıslak yaprak. Captan, mancozeb veya trifloksistrobin kullan. Çiçeklenme öncesi kritik.'}
+  ];
+  pests.forEach(p=>{
+    o+='<div class="pest-card"><div style="font-size:1.3rem">'+p.e+'</div>'
+    +'<div style="font-size:.84rem;font-weight:700;margin:5px 0 2px">'+p.n+'</div>'
+    +'<div style="font-size:.68rem;color:var(--mu);font-style:italic;margin-bottom:8px">'+p.s+'</div>'
+    +'<span class="badge '+p.b+'">'+p.r+' Risk</span>'
+    +'<div style="font-size:.73rem;color:var(--mu);margin-top:8px">'+p.tip+'</div></div>';
+  });
+  o+='</div>';
+  o+='<div class="sect-title" style="margin-top:16px">İlaçlama Koşulları</div><div class="irr-card">'
+  +'<div class="irr-row"><span class="ak">Genel Durum</span><span class="av"><span class="badge '+sprayB+'">'+(sprayB==='gr'?'✅ UYGUN':'⚠️ DİKKAT')+'</span></span></div>'
+  +'<div class="irr-row"><span class="ak">Değerlendirme</span><span class="av" style="font-size:.8rem;max-width:220px;text-align:right">'+sprayMsg+'</span></div>'
+  +'<div class="irr-row"><span class="ak">Rüzgar Hızı & Yönü</span><span class="av">'+wsp+' km/s '+wdArrow(c.wind_direction_10m)+wdFull(c.wind_direction_10m)+'</span></div>'
+  +'<div class="irr-row"><span class="ak">Bağıl Nem</span><span class="av">'+rhC+'%</span></div>'
+  +'<div class="irr-row"><span class="ak">Çiy Noktası Farkı</span><span class="av" style="color:'+(dewGap<3?'#f87171':'#4ade80')+'">'+dewGap.toFixed(1)+'°C '+(dewGap<3?'⚠️':'✅')+'</span></div>'
+  +'<div class="irr-row"><span class="ak">En İyi Zaman</span><span class="av" style="font-size:.78rem">🌅 Sabah erken (06-10) veya 🌇 akşam (18-20)</span></div>'
+  +'</div>';
+  o+='<div class="tip-box">Optimal ilaçlama: rüzgar &lt;10 km/s, sıcaklık 10-25°C, nem %40-80, çiy farkı &gt;5°C, 4+ saat yağmur yok. Sahara tozu dönemlerinde yaprak ıslanma süresi uzar — mantar ilaçlama zamanlamasına dikkat.</div></div>';
+
+  // ─── TAB: AY & TAKVİM ──────────────────────────────────────
+  o+='<div id="t-moon" class="tp"><div class="sect-title">Ay Takvimi & Biyodinamik Tarım</div>';
+  o+='<div class="moon-wrap">';
+  o+='<div class="moon-main"><div style="font-size:.72rem;color:var(--mu)">Bugün, '+new Date().toLocaleDateString('tr-TR')+'</div>'
+  +'<div class="moon-emoji">'+moonNow.emoji+'</div>'
+  +'<div class="moon-name">'+moonNow.name+'</div>'
+  +'<div class="moon-pct">Aydınlanma: %'+moonNow.ilum+'</div>'
+  +'<div style="margin-top:8px;font-size:.72rem;color:var(--mu)">Evre: '+moonNow.phase.toFixed(1)+' / 29.5 gün</div>'
+  +'<div style="margin-top:10px;background:var(--sf2);border-radius:8px;padding:12px">'
+  +'<div style="font-size:1.3rem">'+bioNow.emoji+'</div>'
+  +'<div style="font-size:.88rem;font-weight:700;color:'+bioNow.color+';margin:4px 0">'+bioNow.type+' Günü</div>'
+  +'<div style="font-size:.72rem;color:var(--mu)">'+bioNow.tip+'</div>'
+  +'</div></div>';
+
+  o+='<div>';
+  o+='<div class="moon-grid">';
+  d.time.forEach(ds=>{
+    const dt=new Date(ds+'T12:00:00');
+    const mi=moonInfo(dt);
+    const bi=bioDay(mi.phase);
+    o+='<div class="moon-day">'
+    +'<div style="font-size:.62rem;color:var(--mu)">'+dn(ds,true)+'<br>'+dd(ds)+'</div>'
+    +'<div style="font-size:1.3rem;margin:3px 0">'+mi.emoji+'</div>'
+    +'<div style="font-size:.6rem;color:'+bi.color+';font-weight:700">'+bi.emoji+' '+bi.type+'</div>'
+    +'<div style="font-size:.58rem;color:var(--mu)">%'+mi.ilum+'</div>'
+    +'</div>';
+  });
+  o+='</div>';
+
+  o+='<div class="sect-title" style="margin-top:14px">Gün Uzunluğu & Güneş Saatleri</div><div class="sun-row">';
+  ['Bugün','Yarın','3. Gün'].forEach((lbl,i)=>{
+    const sri=d.sunrise?.[i]?fmtT(d.sunrise[i]):'—';
+    const ssi=d.sunset?.[i]?fmtT(d.sunset[i]):'—';
+    let dlV='—';
+    if(d.sunrise?.[i]&&d.sunset?.[i]){
+      try{
+        const srD=new Date(d.sunrise[i]);
+        const ssD=new Date(d.sunset[i]);
+        if(!isNaN(srD)&&!isNaN(ssD))dlV=((ssD-srD)/3600000).toFixed(1);
+      }catch(e){}
+    }
+    o+='<div class="sun-card"><div style="font-size:.68rem;color:var(--mu)">'+lbl+'</div><div style="font-size:.85rem;margin:4px 0">🌅'+sri+' — 🌇'+ssi+'</div><div style="font-size:1rem;font-weight:700;color:var(--ye)">'+dlV+' saat</div></div>';
+  });
+  o+='</div>';
+  o+='<div class="tip-box" style="margin-top:10px">Biyodinamik tarım Rudolf Steiner\'in 1924 tarımsal ders notlarına dayanır. <strong>Meyve günleri</strong> hasat, kurutma ve depolama için önerilir. <strong>Kök günleri</strong> toprak işleme ve budama için. <strong>Çiçek günleri</strong> arılama için idealdir. Dolunay döneminde bitki özsuyu yukarı doğru güçlü akar — gübreleme etkisi artar.</div>';
+  o+='</div></div>';
+
+  o+='<div class="sect-title" style="margin-top:14px">UV İndeks Takvimi (7 Gün)</div><div class="gdd-bar-wrap">';
+  d.time.forEach((ds,i)=>{
+    const v=d.uv_index_max?.[i];
+    const clr=v>8?'#ef4444':v>5?'#fb923c':v>3?'#facc15':'#4ade80';
+    const lbl=v>8?'Çok Yüksek':v>5?'Yüksek':v>3?'Orta':'Düşük';
+    o+='<div class="gdd-bar"><span style="min-width:60px;font-size:.72rem">'+dn(ds,true)+' '+dd(ds)+'</span><div class="gdd-bar-track"><div class="gdd-bar-fill" style="width:'+(v!=null?Math.min(100,Math.round(v/11*100)):0)+'%;background:'+clr+'"></div></div><span style="min-width:80px;text-align:right;font-size:.72rem;color:'+clr+'">'+(v!=null?v.toFixed(1)+' ('+lbl+')':'—')+'</span></div>';
+  });
+  o+='</div></div>';
+
+  return o;
+}
+
+// Modal
+function showModal(idx){
+  if(!_data?.main)return;
+  _hi=idx;renderModal();
+  document.getElementById('modal-bg').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open')}
+function renderModal(){
+  const h=_data.main.hourly,i=_hi;
+  const T=h.temperature_2m[i],RH=h.relative_humidity_2m[i];
+  const dpV=dpCalc(T,RH);
+  const wnd=h.wind_speed_10m[i],wgst=h.wind_gusts_10m?.[i],wdir=h.wind_direction_10m[i];
+  const prec=h.precipitation[i],uv=h.uv_index?.[i],vis=h.visibility?.[i],pres=h.surface_pressure?.[i];
+  const st=h.soil_temperature_0cm?.[i],cap=h.cape?.[i],et=h.et0_fao_evapotranspiration?.[i];
+  const wc=h.weather_code?.[i],time=h.time[i];
+  const hailLvl=cap>2000?'🔴 Yüksek Dolu Riski':cap>800?'🟡 Orta Risk':'🟢 Düşük Risk';
+  const pp=h.precipitation_probability?.[i];
+  const ppColor=pp==null?'var(--mu)':pp>=70?'#ef4444':pp>=40?'#fb923c':pp>=20?'#facc15':'#93c5fd';
+  document.getElementById('modal-inner').innerHTML=
+  '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'
+  +'<span style="font-size:.72rem;color:var(--mu)">'+(time?.substring(0,10))+' — '+(time?.substring(11,16))+'</span>'
+  +'<button onclick="closeModal()" style="background:var(--sf2);border:1px solid var(--br);border-radius:8px;color:var(--tx);width:32px;height:32px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>'
+  +'</div>'
+  +'<div class="modal-hero" style="padding:12px;margin-bottom:10px">'
+  +'<div style="display:flex;align-items:center;justify-content:center;gap:12px">'
+  +'<div style="font-size:2.2rem">'+wi(wc)+'</div>'
+  +'<div><div class="modal-temp" style="'+tc(T)+';font-size:2.2rem">'+fT(T)+'</div>'
+  +'<div style="color:var(--mu);font-size:.8rem">'+wt(wc)+'</div></div>'
+  +'</div></div>'
+  +'<div class="modal-nav" style="margin-bottom:10px"><button class="nav-btn" onclick="navModal(-1)">← Önceki</button><span style="font-size:.72rem;color:var(--mu)">'+(time?.substring(11,16))+'</span><button class="nav-btn" onclick="navModal(1)">Sonraki →</button></div>'
+  +'<div class="data-grid">'
+  +'<div class="data-cell"><div class="dc-lbl">Çiy Noktası</div><div class="dc-val" style="color:var(--fr)">'+fT(dpV)+'</div></div>'
+  +'<div class="data-cell"><div class="dc-lbl">Bağıl Nem</div><div class="dc-val">'+(RH!=null?RH+'%':'—')+'</div></div>'
+  +'<div class="data-cell"><div class="dc-lbl">Rüzgar</div><div class="dc-val">'+(wnd?.toFixed(0)||'—')+' km/s</div></div>'
+  +'<div class="data-cell"><div class="dc-lbl">Rüzgar Yönü</div><div class="dc-val" style="font-size:.82rem">'+wdArrow(wdir)+wdFull(wdir)+'</div></div>'
+  +'<div class="data-cell"><div class="dc-lbl">Gusto</div><div class="dc-val">'+(wgst?.toFixed(0)||'—')+' km/s</div></div>'
+  +'<div class="data-cell"><div class="dc-lbl">Yağış</div><div class="dc-val" style="color:var(--ac)">'+(prec?.toFixed(1)||0)+' mm</div></div>'
+  +'<div class="data-cell"><div class="dc-lbl">🌧 Yağış İhtimali</div><div class="dc-val" style="color:'+ppColor+';font-weight:700">'+(pp!=null?pp+'%':'—')+'</div></div>'
+  +'<div class="data-cell"><div class="dc-lbl">UV İndeks</div><div class="dc-val" style="color:var(--ye)">'+(uv?.toFixed(1)||'—')+'</div></div>'
+  +'<div class="data-cell"><div class="dc-lbl">Görüş Mesafesi</div><div class="dc-val">'+(vis!=null?(vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km'):'—')+'</div></div>'
+  +'<div class="data-cell"><div class="dc-lbl">Basınç</div><div class="dc-val">'+(pres?.toFixed(0)||'—')+' hPa</div></div>'
+  +'<div class="data-cell"><div class="dc-lbl">CAPE (Dolu)</div><div class="dc-val" style="color:'+(cap>2000?'#ef4444':cap>800?'#fb923c':'#4ade80')+'">'+(cap?.toFixed(0)||0)+' J/kg<div style="font-size:.65rem;margin-top:2px">'+hailLvl+'</div></div></div>'
+  +'<div class="data-cell"><div class="dc-lbl">Toprak Sıcaklığı</div><div class="dc-val">'+(st?.toFixed(1)||'—')+'°C</div></div>'
+  +'<div class="data-cell"><div class="dc-lbl">ET0</div><div class="dc-val">'+(et?.toFixed(2)||'—')+' mm</div></div>'
+  +'</div>';
+}
+function navModal(dir){
+  const len=_data?.main?.hourly?.time?.length||48;
+  _hi=(_hi+dir+len)%len;
+  document.querySelectorAll('.htbl tbody tr').forEach((r,i)=>r.classList.toggle('active-row',i===_hi));
+  renderModal();
+}
+document.addEventListener('keydown',e=>{
+  const m=document.getElementById('modal-bg');
+  if(!m.classList.contains('open'))return;
+  if(e.key==='ArrowRight')navModal(1);
+  else if(e.key==='ArrowLeft')navModal(-1);
+  else if(e.key==='Escape')closeModal();
+});
+
+
+function closeDayModal(){document.getElementById('day-modal-bg').classList.remove('open')}
+
+function showDayModal(dateStr){
+  if(!_data||!_data.main)return;
+  const h=_data.main.hourly;
+  const idxs=[];
+  h.time.forEach((t,i)=>{if(t.startsWith(dateStr))idxs.push(i);});
+  if(!idxs.length){alert('Bu güne ait saatlik veri bulunamadı.');return;}
+  const d=_data.main.daily;
+  const dayI=_data.main.daily.time.indexOf(dateStr);
+  const mn=dayI>=0?d.temperature_2m_min[dayI]:null;
+  const mx=dayI>=0?d.temperature_2m_max[dayI]:null;
+  const sr=dayI>=0&&d.sunrise?.[dayI]?fmtT(d.sunrise[dayI]):'—';
+  const ss=dayI>=0&&d.sunset?.[dayI]?fmtT(d.sunset[dayI]):'—';
+  const rainSum=dayI>=0?d.precipitation_sum[dayI]:null;
+  const dateObj=new Date(dateStr+'T12:00:00');
+  const days=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  const dayName=days[dateObj.getDay()]+', '+dateObj.getDate()+'.'+(dateObj.getMonth()+1)+'.'+dateObj.getFullYear();
+  let html='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">'
+  +'<div><div style="font-size:1rem;font-weight:700;color:var(--ac)">'+dayName+'</div>'
+  +'<div style="font-size:.72rem;color:var(--mu);margin-top:2px">'
+  +(mx!=null?'<span style="color:#fb923c;font-weight:700">↑'+mx.toFixed(1)+'°C</span>  ':' ')
+  +(mn!=null?'<span style="color:#93c5fd;font-weight:700">↓'+mn.toFixed(1)+'°C</span>  ':' ')
+  +'🌅'+sr+' 🌇'+ss
+  +(rainSum!=null?' 💧'+rainSum.toFixed(1)+'mm':'')
+  +'</div></div>'
+  +'<button onclick="closeDayModal()" style="background:var(--sf2);border:1px solid var(--br);border-radius:8px;color:var(--tx);width:32px;height:32px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>'
+  +'</div>';
+  const ppVals=idxs.map(i=>h.precipitation_probability?.[i]);
+  html+='<div style="background:var(--sf2);border-radius:8px;padding:10px 12px;margin-bottom:12px">'
+  +'<div style="font-size:.62rem;color:var(--mu);text-transform:uppercase;margin-bottom:6px">Saatlik Yağış İhtimali</div>'
+  +'<div style="display:flex;align-items:flex-end;gap:2px;height:40px;margin-bottom:4px">';
+  ppVals.forEach((v,idx)=>{
+    const clr=v==null?'#334155':v>=70?'#ef4444':v>=40?'#fb923c':v>=20?'#facc15':'#93c5fd';
+    const ht=v!=null?Math.max(3,Math.round(v*0.38)):3;
+    const t=h.time?.[idxs[idx]];
+    html+='<div title="'+(t?t.substring(11,16):'')+': '+(v!=null?v+'%':'—')+'" style="flex:1;background:'+clr+';height:'+ht+'px;border-radius:2px 2px 0 0"></div>';
+  });
+  html+='</div><div style="display:flex;gap:2px">';
+  idxs.forEach((i,idx)=>{
+    const t=h.time?.[i];
+    const hr=t?parseInt(t.substring(11,13)):null;
+    const show=hr===0||hr===6||hr===12||hr===18||hr===23;
+    html+='<div style="flex:1;font-size:.5rem;color:var(--mu);text-align:center">'+(show&&hr!=null?hr+'s':'')+'</div>';
+  });
+  html+='</div></div>';
+  html+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.78rem">'
+  +'<thead><tr style="background:var(--sf2)">'
+  +'<th style="padding:6px 5px;text-align:center;font-size:.64rem;color:var(--mu);border-bottom:1px solid var(--br)">Saat</th>'
+  +'<th style="padding:6px 3px;border-bottom:1px solid var(--br)"></th>'
+  +'<th style="padding:6px 5px;text-align:center;font-size:.64rem;color:var(--mu);border-bottom:1px solid var(--br)">Sıcak.</th>'
+  +'<th style="padding:6px 5px;text-align:center;font-size:.64rem;color:var(--mu);border-bottom:1px solid var(--br)">Nem</th>'
+  +'<th style="padding:6px 5px;text-align:center;font-size:.64rem;color:var(--mu);border-bottom:1px solid var(--br)">Rüzgar</th>'
+  +'<th style="padding:6px 5px;text-align:center;font-size:.64rem;color:var(--mu);border-bottom:1px solid var(--br)">Yağış</th>'
+  +'<th style="padding:6px 5px;text-align:center;font-size:.64rem;color:var(--mu);border-bottom:1px solid var(--br)">🌧İht.</th>'
+  +'<th style="padding:6px 5px;text-align:center;font-size:.64rem;color:var(--mu);border-bottom:1px solid var(--br)">UV</th>'
+  +'</tr></thead><tbody>';
+  idxs.forEach(i=>{
+    const t=h.time[i];
+    const T=h.temperature_2m[i];
+    const RH=h.relative_humidity_2m[i];
+    const wnd=h.wind_speed_10m[i];
+    const wdir=h.wind_direction_10m[i];
+    const prec=h.precipitation[i];
+    const pp=h.precipitation_probability?.[i];
+    const uv=h.uv_index?.[i];
+    const wc=h.weather_code?.[i];
+    const ppColor=pp==null?'var(--mu)':pp>=70?'#ef4444':pp>=40?'#fb923c':pp>=20?'#facc15':'#93c5fd';
+    html+='<tr onclick="closeDayModal();showModal('+i+')" style="cursor:pointer;border-bottom:1px solid #1e293b">'
+    +'<td style="padding:6px 5px;text-align:center;font-weight:600">'+t.substring(11,16)+'</td>'
+    +'<td style="padding:6px 3px;text-align:center;font-size:1rem">'+wi(wc)+'</td>'
+    +'<td style="padding:6px 5px;text-align:center;'+tc(T)+'">'+fT(T)+'</td>'
+    +'<td style="padding:6px 5px;text-align:center;color:var(--ac)">'+(RH!=null?RH+'%':'—')+'</td>'
+    +'<td style="padding:6px 5px;text-align:center;font-size:.75rem">'+(wnd!=null?wdArrow(wdir)+wnd.toFixed(0)+' km/s':'—')+'</td>'
+    +'<td style="padding:6px 5px;text-align:center;color:var(--ac)">'+(prec!=null&&prec>0?prec.toFixed(1)+'mm':'—')+'</td>'
+    +'<td style="padding:6px 5px;text-align:center;color:'+ppColor+';font-weight:700">'+(pp!=null?pp+'%':'—')+'</td>'
+    +'<td style="padding:6px 5px;text-align:center;color:var(--ye)">'+(uv!=null?uv.toFixed(1):'—')+'</td>'
+    +'</tr>';
+  });
+  html+='</tbody></table></div>';
+  html+='<div style="font-size:.68rem;color:var(--mu);margin-top:10px;text-align:center">Her satıra tıklayarak o saatin detaylı bilgisine ulaşabilirsiniz</div>';
+  document.getElementById('day-modal-inner').innerHTML=html;
+  document.getElementById('day-modal-bg').classList.add('open');
+}
+
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick').includes("'"+id+"'")));
+  document.querySelectorAll('.tp').forEach(p=>p.classList.toggle('active',p.id===id));
+}
+
+async function load(){
+  const app=document.getElementById('app'),btn=document.getElementById('br'),lu=document.getElementById('lu');
+  btn.disabled=true;btn.textContent='⏳ Yükleniyor…';
+  app.innerHTML='<div class="spin-box"><div class="spin"></div><span>7 API kaynağı eş zamanlı yükleniyor…</span></div>';
+  try{
+    _data=await fetchAll();
+    app.innerHTML=buildUI(_data);
+    const n=new Date();
+    lu.textContent='Güncelleme: '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+  }catch(e){
+    console.error(e);
+    app.innerHTML='<div class="err"><p>⚠️ '+e.message+'</p><p style="margin-top:8px;font-size:.8rem">İnternet bağlantınızı kontrol edin.</p></div>';
+    lu.textContent='Hata';
+  }
+  btn.disabled=false;btn.textContent='🔄 Yenile';
+}
+load();
+</script>
+</body>
+</html>
